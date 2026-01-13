@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  shein-bot:
+    build: .
+    container_name: shein_automation_bot
+    restart: always
+    # IMPORTANT: Chrome uses a lot of shared memory. 
+    # Without this, Selenium often crashes with "SessionNotCreatedException" or "Crashpad" errors.
+    shm_size: '2gb' 
+    environment:
+      - TZ=Asia/Kolkata  # Optional: Sets the timezone to your local time (India)
+    volumes:
+      # Optional: Maps the logs directory so you can see logs outside the container
+      - ./logs:/app/logs
